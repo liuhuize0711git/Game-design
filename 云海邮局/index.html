@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153563">
+  <title>云海邮局 · Sky Post</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main id="game">
+    <div class="sky"></div>
+    <div id="weather" aria-hidden="true"></div>
+    <header>
+      <div class="logo"><i></i><div>云海邮局<small>SKY POST</small></div></div>
+      <button id="atlas" class="plate" aria-label="航线册，选择关卡">
+        <span id="number"></span><span id="title"></span><b data-icon="book"></b>
+      </button>
+      <nav>
+        <button id="daily" class="plate" aria-label="每日航线"><b data-icon="sun"></b><span>每日航线</span></button>
+        <button id="studio" class="plate" aria-label="航图工坊" data-icon="edit"></button>
+        <button id="audio" class="plate" aria-label="音效"></button>
+        <button id="help" class="plate" aria-label="飞行指南" data-icon="help"></button>
+      </nav>
+    </header>
+    <section id="board" aria-label="群岛航图">
+      <svg id="lanes" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      <div id="islands"></div>
+      <div id="links"></div>
+      <div id="ship" aria-hidden="true"><i></i></div>
+      <div id="effects"></div>
+    </section>
+    <footer>
+      <div id="message" role="status"></div>
+      <div id="dock" class="plate">
+        <div class="gauge">
+          <div><b data-icon="bolt"></b><span>航程</span><strong id="fuel"></strong></div>
+          <div id="meter"></div>
+        </div>
+        <i class="sep"></i>
+        <div class="mailStat"><i class="envelope"></i><div><span>投递</span><strong id="sent"></strong></div></div>
+        <i class="sep"></i>
+        <div class="tools">
+          <button id="undo" title="撤销一步 (Z)"><b data-icon="undo"></b>撤销</button>
+          <button id="reset" title="重置航线 (R)"><b data-icon="reset"></b>重置</button>
+          <button id="hint" title="提示下一步 (H)"><b data-icon="bulb"></b>提示</button>
+        </div>
+        <button id="go" class="primary"></button>
+      </div>
+      <div id="editor" class="plate" hidden>
+        <button id="back">退出</button>
+        <label>群岛<select id="layout" aria-label="群岛布局"></select></label>
+        <label>航程<select id="capacity" aria-label="初始航程"></select></label>
+        <button id="share"><b data-icon="copy"></b> 航图码</button>
+        <button id="test" class="primary">试飞</button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="paper">
+      <button class="close" data-icon="x" aria-label="关闭"></button>
+      <div id="modal"></div>
+    </div>
+  </dialog>
+  <script src="src/engine.js"></script>
+  <script src="src/stories.js"></script>
+  <script src="src/art.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/card.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

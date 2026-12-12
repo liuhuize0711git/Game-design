@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 68">
+  <defs>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fff6be"/><stop offset=".42" stop-color="#fff6dc"/>
+      <stop offset=".7" stop-color="#ffcf73"/><stop offset="1" stop-color="#b66b46"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#f75834"/><stop offset=".25" stop-color="#ff8451"/>
+      <stop offset=".55" stop-color="#e73426"/><stop offset="1" stop-color="#93283f"/>
+    </linearGradient>
+    <path id="body" d="M16 24 Q22 9 43 5 Q75 -2 94 11 Q108 22 96 34 Q84 46 57 44 Q26 43 16 24Z"/>
+    <clipPath id="cut"><use href="#body"/></clipPath>
+  </defs>
+  <g stroke="#392441" stroke-linejoin="round" stroke-width="2">
+    <path d="M35 37L45 55H70L82 36M47 37L52 54M68 38L65 55" fill="none"/>
+    <path d="M30 51H42V57H30Z" fill="#dd7742"/>
+    <path d="M39 50H78Q75 63 65 63H49Q40 62 39 50Z" fill="#a8492a"/>
+    <path d="M37 51H79V55H39ZM44 59H72" fill="#ffc449" stroke-width="1.6"/>
+    <path d="M48 50V45H71V50" fill="#81dce3"/>
+    <path d="M56 45V50M64 45V50"/>
+    <path d="M16 25L6 4L18 5L39 18L34 31L14 42L5 41Z" fill="url(#red)"/>
+    <path d="M9 5L17 24L8 41" fill="none" stroke="#ffd86c" stroke-width="3"/>
+    <use href="#body" fill="url(#cream)"/>
+    <g clip-path="url(#cut)" stroke="none">
+      <path d="M46 1Q24 20 45 47L33 45Q12 20 33 3ZM77 -2Q96 20 76 48L65 48Q81 21 64 -2ZM88 2Q106 22 85 46H104V3Z" fill="url(#red)"/>
+      <path d="M15 24Q49 11 103 21M15 24Q55 35 103 23" fill="none" stroke="#823128" opacity=".45" stroke-width="1.25"/>
+      <path d="M33 12Q55 3 77 8L75 10Q56 8 33 15Z" fill="#fff" opacity=".75"/>
+    </g>
+    <use href="#body" fill="none"/>
+    <path d="M28 24L14 19H3V25H15Z" fill="#fb6440"/>
+    <path d="M45 17H65V30H45ZM45 17L55 25L65 17" fill="#fff5cc" stroke="#832d2f" stroke-width="1.5"/>
+    <circle cx="55" cy="24" r="2.6" stroke="none" fill="#d32e32"/>
+    <g transform="translate(0 54)"><g><animateTransform attributeName="transform" type="scale" values="1 1;1 .07;1 1" dur=".16s" repeatCount="indefinite"/>
+    <path transform="translate(0 -54)" d="M31 54Q24 50 29 44Q32 43 31 54Q39 59 33 64Q30 64 31 54" fill="#e99145" stroke-width="1.4"/></g></g>
+    <circle cx="31" cy="54" r="2" fill="#ffdc64" stroke-width="1.2"/>
+  </g>
+</svg>
