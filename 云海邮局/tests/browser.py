@@ -24,9 +24,21 @@ def tour(page):
     expect(page.locator('#message')).to_have_class('alert')
     page.locator('#hint').click()
     expect(page.locator('#isle1.suggest')).to_be_visible()
-    page.locator('#isle1').click()
+    page.locator('#compare').click()
+    expect(page.locator('.option.optimal')).to_contain_text('风车岛')
+    page.locator('summary').click()
+    expect(page.locator('.bars span')).to_have_count(5)
+    page.locator('.option.optimal').click()
     page.keyboard.press('z')
     expect(page.locator('#undo')).to_be_disabled()
+    # Plan a dead end. Recover the longest viable prefix without replaying the level.
+    for i in [1, 0, 1, 0, 1]:
+        page.locator(f'#isle{i}').click()
+    page.locator('#hint').click()
+    page.locator('#compare').click()
+    page.get_by_role('button', name='撤销 2 步').click()
+    expect(page.locator('#fuel')).to_have_text('3 / 6')
+    page.locator('#reset').click()
     page.locator('#audio').click()
     expect(page.locator('#audio')).to_have_attribute('aria-pressed', 'false')
     page.locator('#audio').click()
@@ -107,6 +119,15 @@ def studio(page):
     page.locator('.actions .primary').click()
     expect(page.locator('#title')).to_have_text('每日航线')
     assert page.locator('.badge .envelope').count() == 4
+    for _ in range(12):
+        if page.locator('#isle2.at').count():
+            break
+        page.locator('#hint').click()
+        page.locator('.isle.suggest').click()
+    page.locator('#go.ready').click()
+    page.locator('#go').click()
+    expect(page.locator('.stars .lit')).to_have_count(3)
+    page.locator('.close').click()
     page.locator('#help').click()
     expect(page.locator('#heading')).to_have_text('飞行指南')
     page.keyboard.press('Escape')
